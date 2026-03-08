@@ -1,0 +1,266 @@
+/* ===== Global Styles ===== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0f2233;
+    color: rgb(95, 93, 93);
+}
+
+
+/* ===== Navbar ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #081623;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.auth {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+/* ===== Buttons ===== */
+
+.green-btn {
+    background: #59b300;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.resetBtn {
+    background: #c00;
+    color: rgb(23, 22, 22);
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+
+/* ===== Inputs & Selects ===== */
+
+input,
+select {
+    padding: 5px;
+    font-size: 1rem;
+}
+
+
+/* ===== Table ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid rgb(13, 13, 13);
+    padding: 8px;
+    text-align: left;
+}
+
+.gray {
+    color: gray;
+}
+
+
+/* ===== Main Content ===== */
+
+.content {
+    padding: 15px 30px;
+}
+
+
+/* ===== Workspace table styling ===== */
+
+.match {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+
+/* 1️⃣ Space between header and annotator info */
+
+.workspace-header {
+    margin-top: 1cm;
+    margin-left: 30px;
+    font-size: 16px;
+}
+
+
+/* 2️⃣ Category dropdown dull color (not bright white) */
+
+select {
+    background-color: #d9d9d9;
+    border: 1px solid #888;
+    padding: 6px;
+}
+
+
+/* 3️⃣ Email column bigger than category */
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 60%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 20%;
+}
+
+th:nth-child(1) {
+    width: 5%;
+}
+
+th:nth-child(4) {
+    width: 10%;
+}
+
+
+/* 4️⃣ Remove right-side vertical scrollbar */
+
+.match {
+    max-height: none;
+    overflow-y: hidden;
+}
+
+
+/* 5️⃣ Space above Export button */
+
+.blue-btn {
+    margin-top: 1cm;
+    background: #59b300;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 30cm;
+    border-radius: 5px;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ================= WELCOME STYLING ================= */
+
+.welcome {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f2233, #142b40);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.welcome-graphic img {
+    width: 200px;
+    height: 200px;
+}
+
+.welcome-text {
+    max-width: 600px;
+}
+
+.welcome-text h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #59b300, #a1ff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.welcome-text .green-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    width: auto;
+    border-radius: 10px;
+    background: #59b300;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.welcome-text .green-btn:hover {
+    background: #7ed321;
+    transform: translateY(-2px);
+}
+
+.yellow-btn {
+    background-color: #f4c542;
+    color: #000;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.yellow-btn:hover {
+    background-color: #e6b800;
+    transform: translateY(-2px);
+}
+
+.email-preview {
+    max-width: 500px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+
+/* ===== Responsive adjustments ===== */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .auth {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    table,
+    th,
+    td {
+        font-size: 0.9rem;
+    }
+}

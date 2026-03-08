@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Annotation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <a href="draft.html">
+            <button id="draft-btn" class="yellow-btn">See Cues!</button>
+        </a>
+
+        <div class="logo">Email Annotation Tool</div>
+
+        <div class="auth" id="authSection">
+
+            <label>Name:</label>
+            <select id="nameInput">
+                <option value="">Select your name</option>
+                <option value="Kelvine Inganga">Kelvine Inganga</option>
+                <option value="Timilyne Ominkule">Timilyne Ominkule</option>
+                <option value="Uwana James">Uwana James</option>
+                <option value="Tosin Olugofin">Tosin Olugofin</option>
+                <option value="Annotator 1">Annotator 1</option>
+                <option value="Annotator 2">Annotator 2</option>
+            </select>
+
+            <label>Timestamp:</label>
+            <input id="timestampInput" placeholder="Example: March 5, 2026 0:49:11 UTC">
+
+        </div>
+
+    </header>
+
+    <!-- ================= WELCOME SECTION ================= -->
+    <div class="welcome" id="welcomeSection">
+        <div class="welcome-content">
+            <div class="welcome-graphic">
+                <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="Email Icon">
+            </div>
+            <div class="welcome-text">
+                <h1>Welcome to Cues!</h1>
+                <p>
+                    Annotate emails quickly and accurately. Select your name and paste your assigned timestamp to start working.
+                </p>
+                <p>
+                    Once you categorize a cue, your selection will be locked to ensure accuracy. Use the <b>Export Data</b> button when done.
+                </p>
+                <button id="start-btn" class="green-btn">Start Work</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= WORKSPACE ================= -->
+    <div id="workspace" style="display:none">
+
+        <div class="workspace-header">
+            <span id="annotatorName" style="margin-right:20px;"></span>
+            <span id="annotatorTimestamp"></span>
+        </div>
+
+        <main class="content">
+            <div class="match">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cue</th>
+                            <th>Email</th>
+                            <th>Category</th>
+                            <th>Reset</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <button onclick="exportData()" class="blue-btn">Export Data</button>
+        </main>
+
+    </div>
+
+    <!-- ================= CATEGORY LIST ================= -->
+    <datalist id="categoryOptions">
+        <option value="Appointment Creation">
+        <option value="Appointment Modification">
+        <option value="Appointment Cancellation">
+        <option value="Appointment Status Update">
+        <option value="Order Creation">
+        <option value="Order Modification">
+        <option value="Order Cancellation">
+        <option value="Order Status Update">
+        <option value="Order Paperwork">
+        <option value="Import/Export/Drayage">
+        <option value="Inventory">
+        <option value="Billing">
+        <option value="Claims">
+        <option value="Reporting">
+        <option value="Hold/Recall">
+        <option value="Others">
+    </datalist>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="workspace.js"></script>
+
+    <script>
+        const categories = [
+            "Choose Category",
+            "Appointment Creation",
+            "Appointment Modification",
+            "Appointment Cancellation",
+            "Appointment Status Update",
+            "Order Creation",
+            "Order Modification",
+            "Order Cancellation",
+            "Order Status Update",
+            "Order Paperwork",
+            "Import/Export/Drayage",
+            "Inventory",
+            "Billing",
+            "Claims",
+            "Reporting",
+            "Hold/Recall",
+            "Others"
+        ];
+
+        const TOTAL = 100;
+
+        let currentName = "";
+        let currentTimestamp = "";
+
+        // ================= TIMESTAMP VALIDATION =================
+        function isValidTimestamp(ts) {
+            const regex = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4} \d{1,2}:\d{2}:\d{2} UTC$/;
+            return regex.test(ts);
+        }
+
+        // ================= START BUTTON =================
+        document.getElementById("start-btn").addEventListener("click", function() {
+
+            const name = document.getElementById("nameInput").value.trim();
+            const ts = document.getElementById("timestampInput").value.trim();
+
+            if (!name) {
+                alert("Select your name");
+                return;
+            }
+
+            if (!ts) {
+                alert("Paste timestamp");
+                return;
+            }
+
+            if (!isValidTimestamp(ts)) {
+                alert("Timestamp must follow this format example:\nMarch 5, 2026 0:49:11 UTC");
+                return;
+            }
+
+            if (localStorage.getItem("ts_" + ts)) {
+                alert("Someone already picked these cues.");
+                return;
+            }
+
+            currentName = name;
+            currentTimestamp = ts;
+
+            localStorage.setItem("ts_" + ts, "used");
+
+            /* hide welcome section */
+            document.getElementById("welcomeSection").style.display = "none";
+
+            /* hide auth section */
+            document.getElementById("authSection").style.display = "none";
+
+            /* show workspace */
+            document.getElementById("workspace").style.display = "block";
+
+            /* show annotator info */
+            document.getElementById("annotatorName").innerText = `Annotator: ${currentName}`;
+            document.getElementById("annotatorTimestamp").innerText = `Timestamp: ${currentTimestamp}`;
+
+            /* build table */
+            buildTable();
+
+        });
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("name") && params.get("timestamp")) {
+
+            currentName = params.get("name");
+            currentTimestamp = params.get("timestamp");
+
+            document.getElementById("welcomeSection").style.display = "none";
+            document.getElementById("authSection").style.display = "none";
+            document.getElementById("workspace").style.display = "block";
+
+            document.getElementById("annotatorName").innerText = "Annotator: " + currentName;
+            document.getElementById("annotatorTimestamp").innerText = "Timestamp: " + currentTimestamp;
+
+            buildTable();
+
+        }
+    </script>
+
+</body>
+
+</html>
